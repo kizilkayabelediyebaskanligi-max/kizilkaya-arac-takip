@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Kızılkaya Araç Takip</string>
+	<key>CFBundleIdentifier</key>
+	<string>tr.bel.kizilkaya.aractakip</string>
+	<key>CFBundleName</key>
+	<string>kizilkaya_arac_takip</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Görev başlangıcı ve bitişinde aracın 5 zorunlu fotoğrafını ve hasar/bakım bildirimlerini çekmek için kamera izni gereklidir.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Yalnızca aktif belediye görevi sırasında araç konumunu takip etmek için konum izni kullanılır.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Görev devam ederken uygulama arka plandayken de araç güzergâhının kesintisiz kaydedilmesi için konum izni gereklidir. Görev bitirildiğinde konum takibi otomatik durdurulur.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+</dict>
+</plist>
