@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -316,9 +315,10 @@ class _PersonnelHomeScreenState extends State<PersonnelHomeScreen> {
               final uid = supabase.auth.currentUser!.id;
               final path =
                   '$uid/${DateTime.now().microsecondsSinceEpoch}_$key.jpg';
-              await supabase.storage.from('arac-fotograflari').upload(
+              final imageBytes = await photo.readAsBytes();
+              await supabase.storage.from('arac-fotograflari').uploadBinary(
                     path,
-                    File(photo.path),
+                    imageBytes,
                     fileOptions: const FileOptions(
                       contentType: 'image/jpeg',
                       upsert: false,
@@ -484,14 +484,9 @@ class _PersonnelHomeScreenState extends State<PersonnelHomeScreen> {
         'end_time': returnedAt,
         'returned_at': returnedAt,
         'end_photos': photos,
-        // distance_km veritabanında hesaplanan sütun olabilir; uygulama yazmaz.
+        'distance_km': endKm - startKm,
         'status': 'completed',
       }).eq('id', _activeTrip!['id']);
-
-      // Araç kartındaki son kilometreyi de güncelle; görev kaydını etkilemesin.
-      try {
-        await supabase.from('vehicles').update({'current_km': endKm}).eq('id', _activeTrip!['vehicle_id']);
-      } catch (_) {}
 
       _stopGpsTracking();
       if (!mounted) return;
