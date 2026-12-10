@@ -484,7 +484,6 @@ class _PersonnelHomeScreenState extends State<PersonnelHomeScreen> {
         'end_time': returnedAt,
         'returned_at': returnedAt,
         'end_photos': photos,
-        'distance_km': endKm - startKm,
         'status': 'completed',
       }).eq('id', _activeTrip!['id']);
 
